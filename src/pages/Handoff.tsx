@@ -15,7 +15,7 @@ export default function Handoff() {
   const run = runs.find(row => row.id === selected) ?? runs[0]
   const signed = handoffs.find(handoff => handoff.runId === run?.id)
   return <main>
-    <SectionHead title={meta.modules[3]} hint="检查输入快照和演算结论，签发并导出交接凭证。" />
+    <SectionHead title={meta.modules[4]} hint="检查输入快照和演算结论，签发并导出交接凭证。" />
     {run ? <div className="work-grid">
       <div className="result-stack">
         <section className="panel"><h2>演算历史</h2><div className="run-list">{runs.map(row => <button key={row.id}

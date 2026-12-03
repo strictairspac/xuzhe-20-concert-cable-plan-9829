@@ -7,14 +7,15 @@ const classes = (primary: boolean, existing?: string) => ['app-button', primary 
 type ButtonProps = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'aria-label' | 'className'> & {
   primary?: boolean
   children: ReactNode
+  'data-testid'?: string
 }
 
-export function Button({ primary = false, className, children, ...props }: ButtonProps) {
-  return <ButtonControl {...props} variant={primary ? "contained" : "outlined"} className={classes(primary, className)}>{children}</ButtonControl>
+export function Button({ primary = false, className, children, 'data-testid': testId, ...props }: ButtonProps) {
+  return <ButtonControl {...props} data-testid={testId} variant={primary ? "contained" : "outlined"} className={classes(primary, className)}>{children}</ButtonControl>
 }
 
-export function StatusPill({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  return <Chip size="small" className={"pill " + tone} label={children} />
+export function StatusPill({ tone = 'neutral', children, 'data-testid': testId }: { tone?: Tone; children: ReactNode; 'data-testid'?: string }) {
+  return <Chip size="small" className={"pill " + tone} data-testid={testId} label={children} />
 }
 
 export function LibraryRoot({ children }: { children: ReactNode }) {

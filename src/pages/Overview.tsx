@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom'
 import { meta } from '../core/workspace'
 import { evaluate } from '../domain/analysis'
 import { scenarios } from '../domain/controls'
+import { assessBoard } from '../domain/verify'
 import { useWorkspace } from '../store'
+import { StatusPill } from '../library'
 import PlotPanel from '../components/PlotPanel'
 
 export default function Overview() {
-  const { items, runs, handoffs } = useWorkspace()
+  const { items, runs, handoffs, verify } = useWorkspace()
   const current = runs[0] || { result: evaluate(items, scenarios[0].values) }
+  const gate = assessBoard(verify, items)
   return <main>
     <section className="hero">
       <div className="hero-copy">
@@ -16,6 +19,7 @@ export default function Overview() {
         <p>{meta.intro}</p>
         <div className="actions">
           <Link className="app-link" to="/workbench">{meta.modules[2]} →</Link>
+          <Link className="app-link" to="/verify">{meta.modules[3]} →</Link>
           <Link to="/records">{meta.modules[1]}</Link>
         </div>
       </div>
@@ -24,7 +28,8 @@ export default function Overview() {
     <div className="overview-grid">
       <section className="panel"><h2>今日工作</h2><p>{meta.scenario}</p><ol className="inline-list">{meta.playbook.slice(0, 3).map(step => <li key={step}>{step}</li>)}</ol></section>
       <section className="panel"><h2>工作区进度</h2><p>{items.length} 条{meta.unit} · {runs.length} 份演算 · {handoffs.length} 份已签发交接凭证</p>
-        <Link className="app-link" to="/handoff">查看{meta.modules[3]}</Link>
+        <div className="overview-verify"><span>关键线路主备验线</span><StatusPill tone={gate.ready ? 'good' : 'warn'}>{gate.ready ? '可上场' : '尚未满足上场条件'}</StatusPill><Link className="app-link" to="/verify">进入{meta.modules[3]}</Link></div>
+        <Link className="app-link" to="/handoff">查看{meta.modules[4]}</Link>
       </section>
     </div>
   </main>
